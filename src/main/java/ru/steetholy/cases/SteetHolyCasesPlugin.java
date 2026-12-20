@@ -7,6 +7,9 @@ import org.bukkit.command.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.TextDisplay;
+import org.bukkit.util.Transformation;
+import org.joml.Vector3f;
 import org.bukkit.entity.Entity;
 import org.bukkit.event.*;
 import org.bukkit.event.block.Action;
@@ -28,7 +31,7 @@ public final class SteetHolyCasesPlugin extends JavaPlugin implements Listener, 
     // Блокировка привязана к координатам конкретного блока кейса, а не ко всему типу кейса.
     private final Map<String, UUID> activeCaseLocks = new HashMap<>();
     private final Set<UUID> animatingPlayers = new HashSet<>();
-    private final Map<UUID, List<ItemDisplay>> orbitDisplays = new HashMap<>();
+    private final Map<UUID, List<Entity>> orbitDisplays = new HashMap<>();
     private final Map<String, Location> caseCenters = new HashMap<>();
     private static final String[] LUCK_IDS = {"normal", "luck5", "luck15", "luck30"};
     private static final int[] LUCK_VALUES = {0, 5, 15, 30};
@@ -171,7 +174,7 @@ public final class SteetHolyCasesPlugin extends JavaPlugin implements Listener, 
         String location=openedCaseLocations.remove(uuid);
         openedMenus.remove(uuid);
         animatingPlayers.remove(uuid);
-        List<ItemDisplay> displays=orbitDisplays.remove(uuid); if(displays!=null) displays.forEach(Entity::remove);
+        List<Entity> displays=orbitDisplays.remove(uuid); if(displays!=null) displays.forEach(Entity::remove);
         if(location!=null) activeCaseLocks.remove(location,uuid);
         else activeCaseLocks.entrySet().removeIf(entry -> entry.getValue().equals(uuid));
     }
@@ -222,13 +225,24 @@ public final class SteetHolyCasesPlugin extends JavaPlugin implements Listener, 
         p.sendTitle(color("&d✦ ОТКРЫТИЕ КЕЙСА ✦"),color("&7Награды вращаются вокруг сундука..."),5,35,10);
         World world=center.getWorld();
         int count=Math.max(7,Math.min(12,prizes.size()+3));
-        List<ItemDisplay> displays=new ArrayList<>();
+        List<Entity> displays=new ArrayList<>();
+        List<ItemDisplay> itemDisplays=new ArrayList<>();
+        List<TextDisplay> labels=new ArrayList<>();
+        List<Prize> visuals=new ArrayList<>();
         for(int i=0;i<count;i++) {
             Prize visual=prizes.get(random.nextInt(prizes.size()));
-            ItemDisplay display=world.spawn(center.clone().add(0,0.8,0),ItemDisplay.class);
-            display.setItemStack(new ItemStack(visual.icon));
-            display.setPersistent(false); display.setGravity(false); display.setInvulnerable(true); display.setSilent(true);
-            displays.add(display);
+            visuals.add(visual);
+            Location spawn=center.clone().add(0,0.9,0);
+            ItemDisplay item=world.spawn(spawn,ItemDisplay.class);
+            item.setItemStack(new ItemStack(visual.icon));
+            item.setPersistent(false); item.setGravity(false); item.setInvulnerable(true); item.setSilent(true);
+            item.setTransformation(new Transformation(new Vector3f(0f,0f,0f), new org.joml.Quaternionf(), new Vector3f(0.36f,0.36f,0.36f), new org.joml.Quaternionf()));
+            TextDisplay label=world.spawn(spawn.clone().add(0,0.28,0),TextDisplay.class);
+            label.setText(color("&f"+visual.display));
+            label.setBillboard(org.bukkit.entity.Display.Billboard.CENTER);
+            label.setSeeThrough(true); label.setShadowed(true); label.setDefaultBackground(false);
+            label.setPersistent(false); label.setGravity(false);
+            itemDisplays.add(item); labels.add(label); displays.add(item); displays.add(label);
         }
         orbitDisplays.put(uuid,displays);
         new BukkitRunnable() {
@@ -238,29 +252,38 @@ public final class SteetHolyCasesPlugin extends JavaPlugin implements Listener, 
                 if(!p.isOnline() || !center.getChunk().isLoaded()) { cleanup(); return; }
                 tick++;
                 double progress=Math.min(1.0,(double)tick/duration);
-                double radius=1.35-0.95*progress;
-                double height=0.85+0.22*Math.sin(tick*0.16);
-                int removeCount=Math.min(displays.size()-1, tick/10);
-                for(int i=0;i<displays.size();i++) {
-                    ItemDisplay d=displays.get(i);
-                    if(!d.isValid()) continue;
-                    if(i<removeCount) { d.remove(); continue; }
-                    double angle=(tick*0.19)+(Math.PI*2*i/count);
-                    Location pos=center.clone().add(Math.cos(angle)*radius,height+0.12*Math.sin(angle*2),Math.sin(angle)*radius);
-                    d.teleport(pos);
+                double radius=1.05-0.58*progress;
+                int removeCount=Math.min(itemDisplays.size()-1, tick/10);
+                for(int i=0;i<itemDisplays.size();i++) {
+                    ItemDisplay item=itemDisplays.get(i); TextDisplay label=labels.get(i);
+                    if(!item.isValid()) continue;
+                    if(i<removeCount) { item.remove(); label.remove(); continue; }
+                    double angle=(tick*0.17)+(Math.PI*2*i/count);
+                    // Наклонённая сферическая орбита: предметы проходят сверху, по бокам и снизу сундука.
+                    double vertical=Math.sin(angle*1.35 + i*0.42)*0.82;
+                    double side=Math.cos(angle)*radius;
+                    double depth=Math.sin(angle)*radius;
+                    Location pos=center.clone().add(side,0.9+vertical,depth);
+                    item.teleport(pos);
+                    label.teleport(pos.clone().add(0,0.30,0));
                 }
-                if(tick%5==0) world.playSound(center,Sound.BLOCK_AMETHYST_BLOCK_CHIME,0.55f,(float)(0.75+progress*0.9));
-                world.spawnParticle(Particle.END_ROD,center.clone().add(0,0.75,0),2,0.35,0.35,0.35,0.01);
+                if(tick%5==0) world.playSound(center,Sound.BLOCK_AMETHYST_BLOCK_CHIME,0.48f,(float)(0.75+progress*0.9));
+                world.spawnParticle(Particle.END_ROD,center.clone().add(0,0.9,0),1,0.28,0.28,0.28,0.005);
                 if(tick>=duration) {
-                    for(ItemDisplay d:displays) d.remove();
+                    for(Entity e:displays) if(e.isValid()) e.remove();
                     displays.clear();
-                    ItemDisplay winner=world.spawn(center.clone().add(0,1.05,0),ItemDisplay.class);
+                    Location reveal=center.clone().add(0,1.05,0);
+                    ItemDisplay winner=world.spawn(reveal,ItemDisplay.class);
                     winner.setItemStack(new ItemStack(chosen.icon)); winner.setPersistent(false); winner.setGravity(false); winner.setInvulnerable(true); winner.setSilent(true);
-                    displays.add(winner);
-                    world.spawnParticle(Particle.TOTEM_OF_UNDYING,center.clone().add(0,1,0),55,0.55,0.7,0.55,0.12);
-                    world.spawnParticle(Particle.FIREWORK,center.clone().add(0,1,0),45,0.5,0.5,0.5,0.08);
-                    world.spawnParticle(Particle.FLASH,center.clone().add(0,1,0),2,0.15,0.15,0.15,0);
-                    world.playSound(center,Sound.ENTITY_FIREWORK_ROCKET_BLAST,0.9f,1.15f);
+                    winner.setTransformation(new Transformation(new Vector3f(0f,0f,0f), new org.joml.Quaternionf(), new Vector3f(0.48f,0.48f,0.48f), new org.joml.Quaternionf()));
+                    TextDisplay winnerLabel=world.spawn(reveal.clone().add(0,0.42,0),TextDisplay.class);
+                    winnerLabel.setText(color("&d✦ &f"+chosen.display+" &d✦"));
+                    winnerLabel.setBillboard(org.bukkit.entity.Display.Billboard.CENTER); winnerLabel.setSeeThrough(true); winnerLabel.setShadowed(true); winnerLabel.setDefaultBackground(false); winnerLabel.setPersistent(false);
+                    displays.add(winner); displays.add(winnerLabel);
+                    world.spawnParticle(Particle.TOTEM_OF_UNDYING,reveal,35,0.35,0.45,0.35,0.08);
+                    world.spawnParticle(Particle.FIREWORK,reveal,28,0.35,0.4,0.35,0.06);
+                    world.spawnParticle(Particle.FLASH,reveal,1,0.1,0.1,0.1,0);
+                    world.playSound(center,Sound.ENTITY_FIREWORK_ROCKET_BLAST,0.85f,1.15f);
                     world.playSound(center,Sound.UI_TOAST_CHALLENGE_COMPLETE,0.8f,1.0f);
                     p.sendTitle(color("&f✧ &dПОЗДРАВЛЯЕМ! &f✧"),color("&fВы выиграли: "+chosen.display),5,55,15);
                     p.sendMessage(prefix()+color("&aВы выиграли &f"+chosen.display+"&a!"));
@@ -272,7 +295,7 @@ public final class SteetHolyCasesPlugin extends JavaPlugin implements Listener, 
                 }
             }
             private void cleanup() {
-                for(ItemDisplay d:displays) if(d.isValid()) d.remove();
+                for(Entity e:displays) if(e.isValid()) e.remove();
                 orbitDisplays.remove(uuid); animatingPlayers.remove(uuid); activeCaseLocks.remove(caseLocation,uuid);
                 cancel();
             }
