@@ -1,5 +1,5 @@
 name: SteetHolyCases
-version: 2.2.0
+version: 2.3.0
 main: ru.steetholy.cases.SteetHolyCasesPlugin
 api-version: '1.21'
 author: Community rewrite based on SteetHolyCases project
