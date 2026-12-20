@@ -256,17 +256,24 @@ public final class SteetHolyCasesPlugin extends JavaPlugin implements Listener, 
                 step++;
                 if (step > steps) {
                     roulette.setItem(13, prizeIcon(chosen, true));
-                    p.playSound(p.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.0f);
-                    p.sendTitle(color("&d✦ ПОЗДРАВЛЯЕМ! ✦"),
-                            color("&fВы выиграли: &d" + chosen.display), 5, 50, 15);
-                    p.sendMessage(prefix() + color("&aВы выиграли &f" + chosen.display + "&a!"));
-                    for (String cmd : chosen.commands)
-                        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.replace("%player%", p.getName()));
-                    String announce = getConfig().getString("messages.broadcast", "&d✦ &f%player% &7выиграл &d%prize% &7в кейсе %case%!");
-                    if (getConfig().getBoolean("messages.broadcast-enabled", true))
-                        Bukkit.broadcastMessage(color(announce.replace("%player%", p.getName())
-                                .replace("%prize%", chosen.display)
-                                .replace("%case%", ChatColor.stripColor(caseName(caseId)))));
+                    boolean noPrize = chosen.commands.isEmpty();
+                    p.playSound(p.getLocation(), noPrize ? Sound.BLOCK_NOTE_BLOCK_BASS : Sound.UI_TOAST_CHALLENGE_COMPLETE,
+                            0.9f, noPrize ? 0.65f : 1.0f);
+                    if (noPrize) {
+                        p.sendTitle(color("&7✦ НИЧЕГО ✦"), color("&8В этот раз без приза"), 5, 50, 15);
+                        p.sendMessage(prefix() + color("&7Выпало: ничего."));
+                    } else {
+                        p.sendTitle(color("&d✦ ПОЗДРАВЛЯЕМ! ✦"),
+                                color("&fВы выиграли: &d" + chosen.display), 5, 50, 15);
+                        p.sendMessage(prefix() + color("&aВы выиграли &f" + chosen.display + "&a!"));
+                        for (String cmd : chosen.commands)
+                            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.replace("%player%", p.getName()));
+                        String announce = getConfig().getString("messages.broadcast", "&d✦ &f%player% &7выиграл &d%prize% &7в кейсе %case%!");
+                        if (getConfig().getBoolean("messages.broadcast-enabled", true))
+                            Bukkit.broadcastMessage(color(announce.replace("%player%", p.getName())
+                                    .replace("%prize%", chosen.display)
+                                    .replace("%case%", ChatColor.stripColor(caseName(caseId)))));
+                    }
                     new BukkitRunnable() {
                         @Override public void run() { finish(); }
                     }.runTaskLater(SteetHolyCasesPlugin.this, 35L);

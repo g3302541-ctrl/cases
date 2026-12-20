@@ -35,33 +35,34 @@ cases:
     display: '&d&l❖ Всё или ничего'
     block-item: CHEST
     prizes:
-      prize_1:
+      nothing:
         enabled: true
-        display: '&b16 алмазов'
-        icon: DIAMOND
-        weight: 70.0
+        display: '&7Ничего'
+        icon: BARRIER
+        weight: 598.0
         rare: false
-        commands: ['give %player% diamond 16']
-      prize_2:
+        commands: []
+      drill:
         enabled: true
-        display: '&6Зачарованное золотое яблоко'
-        icon: ENCHANTED_GOLDEN_APPLE
-        weight: 25.0
-        rare: true
-        commands: ['give %player% enchanted_golden_apple 1']
-      prize_3:
+        display: '&b&lБур'
+        icon: NETHERITE_PICKAXE
+        item-model: ghostcandy:pickaxe_6
+        weight: 1.0
+        rare: false
+        commands: ['kit %player% donate1']
+      ghost_coin:
         enabled: true
-        display: '&5Незеритовый слиток'
-        icon: NETHERITE_INGOT
-        weight: 5.0
-        rare: true
-        commands: ['give %player% netherite_ingot 1']
+        display: '&6Ghost Coin'
+        icon: PAPER
+        item-model: boxpvp:ghost_coin
+        weight: 1.0
+        rare: false
+        commands: ['minecraft:give %player% minecraft:paper[minecraft:item_model="boxpvp:ghost_coin"] 1']
 
   donate:
     display: '&f&l♡ Донат-кейс'
     block-item: ENDER_CHEST
     prizes:
-      # Названия групп LuckPerms указаны по названиям привилегий с изображения.
       vip:
         enabled: true
         display: '&aПривилегия VIP'
@@ -107,8 +108,7 @@ cases:
       titan:
         enabled: true
         display: '&cПривилегия TITAN'
-        icon: NETHERITE_PICKAXE
-        item-model: ghostcandy:pickaxe_6
+        icon: NETHER_STAR
         weight: 2.0
         rare: true
         commands: ['lp user %player% parent add titan']
@@ -118,58 +118,58 @@ cases:
     block-item: BARREL
     prizes:
       10:
+        enabled: true
         display: '&f10 фантиков'
         icon: IRON_NUGGET
-        item-model: boxpvp:ghost_coin
         weight: 30.0
         rare: false
         commands: ['cmi money give %player% 10']
       25:
+        enabled: true
         display: '&f25 фантиков'
         icon: GOLD_NUGGET
-        item-model: boxpvp:ghost_coin
         weight: 25.0
         rare: false
         commands: ['cmi money give %player% 25']
       50:
+        enabled: true
         display: '&d50 фантиков'
         icon: GOLD_INGOT
-        item-model: boxpvp:ghost_coin
         weight: 20.0
         rare: false
         commands: ['cmi money give %player% 50']
       100:
+        enabled: true
         display: '&d100 фантиков'
         icon: DIAMOND
-        item-model: boxpvp:ghost_coin
         weight: 15.0
         rare: false
         commands: ['cmi money give %player% 100']
       150:
+        enabled: true
         display: '&b150 фантиков'
         icon: EMERALD
-        item-model: boxpvp:ghost_coin
         weight: 6.0
         rare: true
         commands: ['cmi money give %player% 150']
       200:
+        enabled: true
         display: '&b200 фантиков'
         icon: DIAMOND_BLOCK
-        item-model: boxpvp:ghost_coin
         weight: 3.0
         rare: true
         commands: ['cmi money give %player% 200']
       500:
+        enabled: true
         display: '&6500 фантиков'
         icon: EMERALD_BLOCK
-        item-model: boxpvp:ghost_coin
         weight: 0.9
         rare: true
         commands: ['cmi money give %player% 500']
       1000:
+        enabled: true
         display: '&6&l1000 фантиков'
         icon: NETHER_STAR
-        item-model: boxpvp:ghost_coin
         weight: 0.1
         rare: true
         commands: ['cmi money give %player% 1000']
