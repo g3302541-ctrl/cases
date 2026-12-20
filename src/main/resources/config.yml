@@ -107,7 +107,8 @@ cases:
       titan:
         enabled: true
         display: '&cПривилегия TITAN'
-        icon: NETHER_STAR
+        icon: NETHERITE_PICKAXE
+        item-model: ghostcandy:pickaxe_6
         weight: 2.0
         rare: true
         commands: ['lp user %player% parent add titan']
@@ -119,48 +120,56 @@ cases:
       10:
         display: '&f10 фантиков'
         icon: IRON_NUGGET
+        item-model: boxpvp:ghost_coin
         weight: 30.0
         rare: false
         commands: ['cmi money give %player% 10']
       25:
         display: '&f25 фантиков'
         icon: GOLD_NUGGET
+        item-model: boxpvp:ghost_coin
         weight: 25.0
         rare: false
         commands: ['cmi money give %player% 25']
       50:
         display: '&d50 фантиков'
         icon: GOLD_INGOT
+        item-model: boxpvp:ghost_coin
         weight: 20.0
         rare: false
         commands: ['cmi money give %player% 50']
       100:
         display: '&d100 фантиков'
         icon: DIAMOND
+        item-model: boxpvp:ghost_coin
         weight: 15.0
         rare: false
         commands: ['cmi money give %player% 100']
       150:
         display: '&b150 фантиков'
         icon: EMERALD
+        item-model: boxpvp:ghost_coin
         weight: 6.0
         rare: true
         commands: ['cmi money give %player% 150']
       200:
         display: '&b200 фантиков'
         icon: DIAMOND_BLOCK
+        item-model: boxpvp:ghost_coin
         weight: 3.0
         rare: true
         commands: ['cmi money give %player% 200']
       500:
         display: '&6500 фантиков'
         icon: EMERALD_BLOCK
+        item-model: boxpvp:ghost_coin
         weight: 0.9
         rare: true
         commands: ['cmi money give %player% 500']
       1000:
         display: '&6&l1000 фантиков'
         icon: NETHER_STAR
+        item-model: boxpvp:ghost_coin
         weight: 0.1
         rare: true
         commands: ['cmi money give %player% 1000']

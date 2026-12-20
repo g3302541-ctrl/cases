@@ -192,7 +192,8 @@ public final class SteetHolyCasesPlugin extends JavaPlugin implements Listener, 
             double weight=ps.getDouble("weight",0); if(weight<=0)continue;
             if(ps.getBoolean("rare",false)) weight*=getConfig().getDouble("luck-multipliers."+luck,1.0+luck/100.0);
             Material icon=Material.matchMaterial(ps.getString("icon", "CHEST"));
-            prizes.add(new Prize(key,ps.getString("display",key),weight,ps.getStringList("commands"),icon==null?Material.CHEST:icon)); total+=weight;
+            String itemModel = ps.getString("item-model", "").trim();
+            prizes.add(new Prize(key,ps.getString("display",key),weight,ps.getStringList("commands"),icon==null?Material.CHEST:icon,itemModel)); total+=weight;
         }
         if(prizes.isEmpty()||total<=0){activeCaseLocks.remove(caseLocation);p.sendMessage(prefix()+color("&cНаграды этого кейса ещё не настроены."));return;}
         double roll=random.nextDouble()*total; Prize chosen=prizes.get(prizes.size()-1);
@@ -244,9 +245,8 @@ public final class SteetHolyCasesPlugin extends JavaPlugin implements Listener, 
 
                 for (int col = 0; col < 9; col++) {
                     Prize prize = strip.get(step + col);
-                    ItemStack icon = new ItemStack(prize.icon);
+                    ItemStack icon = prizeIcon(prize, col == 4);
                     ItemMeta meta = icon.getItemMeta();
-                    meta.setDisplayName(color((col == 4 ? "&d✦ &f" : "&f") + prize.display));
                     meta.setLore(List.of(color(col == 4 ? "&d✦ Центральная награда" : "&7Возможная награда")));
                     icon.setItemMeta(meta);
                     roulette.setItem(9 + col, icon);
@@ -285,12 +285,17 @@ public final class SteetHolyCasesPlugin extends JavaPlugin implements Listener, 
     private ItemStack prizeIcon(Prize prize, boolean winner) {
         ItemStack icon = new ItemStack(prize.icon);
         ItemMeta meta = icon.getItemMeta();
+        if (prize.itemModel != null && !prize.itemModel.isBlank()) {
+            NamespacedKey modelKey = NamespacedKey.fromString(prize.itemModel);
+            if (modelKey != null) meta.setItemModel(modelKey);
+            else getLogger().warning("Некорректный item-model у награды " + prize.id + ": " + prize.itemModel);
+        }
         meta.setDisplayName(color((winner ? "&d✦ &f" : "&f") + prize.display + (winner ? " &d✦" : "")));
         if (winner) meta.setLore(List.of(color("&aВыигрыш!")));
         icon.setItemMeta(meta);
         return icon;
     }
-    private record Prize(String id,String display,double weight,List<String> commands,Material icon){}
+    private record Prize(String id,String display,double weight,List<String> commands,Material icon,String itemModel){}
 
     @Override public boolean onCommand(CommandSender sender,Command command,String label,String[] a){
         if(a.length==0||a[0].equalsIgnoreCase("help")){sender.sendMessage(color("&d✦ &fSteetHolyCases &7— команды"));sender.sendMessage(color("&f/sc givecase <case> [player]"));sender.sendMessage(color("&f/sc givekey <case> <0|5|15|30> <amount> [player]"));sender.sendMessage(color("&f/sc reload"));return true;}
