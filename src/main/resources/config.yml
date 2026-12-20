@@ -15,6 +15,13 @@ items:
 keys:
   material: TRIPWIRE_HOOK
 
+# Рулетка открытия. Прокрутка только визуальная: результат выбирается до анимации.
+animation:
+  enabled: true
+  title: '&d✦ Открытие кейса ✦'
+  filler: MAGENTA_STAINED_GLASS_PANE
+  steps: 28
+
 # Множитель применяется только к наградам с rare: true.
 # Уровни: обычный 0%, маленькая удача +5%, средняя +15%, большая +30%.
 luck-multipliers:
@@ -29,54 +36,81 @@ cases:
     block-item: CHEST
     prizes:
       prize_1:
-        enabled: false
-        display: '&dНаграда №1 — заполнить позже'
-        weight: 1.0
-        rare: true
-        commands: []
+        enabled: true
+        display: '&b16 алмазов'
+        icon: DIAMOND
+        weight: 70.0
+        rare: false
+        commands: ['give %player% diamond 16']
       prize_2:
-        enabled: false
-        display: '&dНаграда №2 — заполнить позже'
-        weight: 1.0
+        enabled: true
+        display: '&6Зачарованное золотое яблоко'
+        icon: ENCHANTED_GOLDEN_APPLE
+        weight: 25.0
         rare: true
-        commands: []
+        commands: ['give %player% enchanted_golden_apple 1']
       prize_3:
-        enabled: false
-        display: '&dНаграда №3 — заполнить позже'
-        weight: 1.0
+        enabled: true
+        display: '&5Незеритовый слиток'
+        icon: NETHERITE_INGOT
+        weight: 5.0
         rare: true
-        commands: []
+        commands: ['give %player% netherite_ingot 1']
 
   donate:
     display: '&f&l♡ Донат-кейс'
     block-item: ENDER_CHEST
     prizes:
-      # Заполни команды выдачи своими группами LuckPerms.
-      # Пример: commands: ['lp user %player% parent add vip']
+      # Названия групп LuckPerms указаны по названиям привилегий с изображения.
       vip:
-        enabled: false
-        display: '&fПривилегия VIP'
-        weight: 40.0
+        enabled: true
+        display: '&aПривилегия VIP'
+        icon: EMERALD
+        weight: 35.0
         rare: false
-        commands: []
+        commands: ['lp user %player% parent add vip']
+      vipplus:
+        enabled: true
+        display: '&bПривилегия VIP+'
+        icon: DIAMOND
+        weight: 25.0
+        rare: false
+        commands: ['lp user %player% parent add vipplus']
       premium:
-        enabled: false
+        enabled: true
         display: '&dПривилегия PREMIUM'
-        weight: 30.0
+        icon: GOLD_INGOT
+        weight: 17.0
         rare: true
-        commands: []
-      deluxe:
-        enabled: false
-        display: '&bПривилегия DELUXE'
-        weight: 20.0
-        rare: true
-        commands: []
-      supreme:
-        enabled: false
-        display: '&6Привилегия SUPREME'
+        commands: ['lp user %player% parent add premium']
+      mvp:
+        enabled: true
+        display: '&5Привилегия MVP'
+        icon: AMETHYST_SHARD
         weight: 10.0
         rare: true
-        commands: []
+        commands: ['lp user %player% parent add mvp']
+      elite:
+        enabled: true
+        display: '&3Привилегия ELITE'
+        icon: DIAMOND_BLOCK
+        weight: 7.0
+        rare: true
+        commands: ['lp user %player% parent add elite']
+      ultra:
+        enabled: true
+        display: '&6Привилегия ULTRA'
+        icon: NETHERITE_INGOT
+        weight: 4.0
+        rare: true
+        commands: ['lp user %player% parent add ultra']
+      titan:
+        enabled: true
+        display: '&cПривилегия TITAN'
+        icon: NETHER_STAR
+        weight: 2.0
+        rare: true
+        commands: ['lp user %player% parent add titan']
 
   fantik:
     display: '&b&l✧ Фантик-кейс'
@@ -84,41 +118,49 @@ cases:
     prizes:
       10:
         display: '&f10 фантиков'
+        icon: IRON_NUGGET
         weight: 30.0
         rare: false
         commands: ['cmi money give %player% 10']
       25:
         display: '&f25 фантиков'
+        icon: GOLD_NUGGET
         weight: 25.0
         rare: false
         commands: ['cmi money give %player% 25']
       50:
         display: '&d50 фантиков'
+        icon: GOLD_INGOT
         weight: 20.0
         rare: false
         commands: ['cmi money give %player% 50']
       100:
         display: '&d100 фантиков'
+        icon: DIAMOND
         weight: 15.0
         rare: false
         commands: ['cmi money give %player% 100']
       150:
         display: '&b150 фантиков'
+        icon: EMERALD
         weight: 6.0
         rare: true
         commands: ['cmi money give %player% 150']
       200:
         display: '&b200 фантиков'
+        icon: DIAMOND_BLOCK
         weight: 3.0
         rare: true
         commands: ['cmi money give %player% 200']
       500:
         display: '&6500 фантиков'
+        icon: EMERALD_BLOCK
         weight: 0.9
         rare: true
         commands: ['cmi money give %player% 500']
       1000:
         display: '&6&l1000 фантиков'
+        icon: NETHER_STAR
         weight: 0.1
         rare: true
         commands: ['cmi money give %player% 1000']
