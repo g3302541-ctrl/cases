@@ -1,0 +1,124 @@
+# SteetHolyCases 2.0 — Minecraft 1.21.4 / Java 21 / Purpur
+# Все награды независимы для каждого кейса. Вес — относительный шанс.
+# rare: true означает, что вес награды повышается ключом удачи.
+
+messages:
+  prefix: '&d✦ Кейсы &8» &r'
+  no-permission: '&cНедостаточно прав.'
+  admin-break-only: '&cКейс может убрать только администратор.'
+  reload: '&aНастройки перезагружены.'
+  broadcast-enabled: true
+  broadcast: '&d✦ &f%player% &7выиграл &d%prize% &7в кейсе &f%case%&7!'
+
+items:
+  case-name: '&d&l✦ Пастельный кейс'
+keys:
+  material: TRIPWIRE_HOOK
+
+# Множитель применяется только к наградам с rare: true.
+# Уровни: обычный 0%, маленькая удача +5%, средняя +15%, большая +30%.
+luck-multipliers:
+  0: 1.00
+  5: 1.05
+  15: 1.15
+  30: 1.30
+
+cases:
+  all_or_nothing:
+    display: '&d&l❖ Всё или ничего'
+    block-item: CHEST
+    prizes:
+      prize_1:
+        enabled: false
+        display: '&dНаграда №1 — заполнить позже'
+        weight: 1.0
+        rare: true
+        commands: []
+      prize_2:
+        enabled: false
+        display: '&dНаграда №2 — заполнить позже'
+        weight: 1.0
+        rare: true
+        commands: []
+      prize_3:
+        enabled: false
+        display: '&dНаграда №3 — заполнить позже'
+        weight: 1.0
+        rare: true
+        commands: []
+
+  donate:
+    display: '&f&l♡ Донат-кейс'
+    block-item: ENDER_CHEST
+    prizes:
+      # Заполни команды выдачи своими группами LuckPerms.
+      # Пример: commands: ['lp user %player% parent add vip']
+      vip:
+        enabled: false
+        display: '&fПривилегия VIP'
+        weight: 40.0
+        rare: false
+        commands: []
+      premium:
+        enabled: false
+        display: '&dПривилегия PREMIUM'
+        weight: 30.0
+        rare: true
+        commands: []
+      deluxe:
+        enabled: false
+        display: '&bПривилегия DELUXE'
+        weight: 20.0
+        rare: true
+        commands: []
+      supreme:
+        enabled: false
+        display: '&6Привилегия SUPREME'
+        weight: 10.0
+        rare: true
+        commands: []
+
+  fantik:
+    display: '&b&l✧ Фантик-кейс'
+    block-item: BARREL
+    prizes:
+      10:
+        display: '&f10 фантиков'
+        weight: 30.0
+        rare: false
+        commands: ['cmi money give %player% 10']
+      25:
+        display: '&f25 фантиков'
+        weight: 25.0
+        rare: false
+        commands: ['cmi money give %player% 25']
+      50:
+        display: '&d50 фантиков'
+        weight: 20.0
+        rare: false
+        commands: ['cmi money give %player% 50']
+      100:
+        display: '&d100 фантиков'
+        weight: 15.0
+        rare: false
+        commands: ['cmi money give %player% 100']
+      150:
+        display: '&b150 фантиков'
+        weight: 6.0
+        rare: true
+        commands: ['cmi money give %player% 150']
+      200:
+        display: '&b200 фантиков'
+        weight: 3.0
+        rare: true
+        commands: ['cmi money give %player% 200']
+      500:
+        display: '&6500 фантиков'
+        weight: 0.9
+        rare: true
+        commands: ['cmi money give %player% 500']
+      1000:
+        display: '&6&l1000 фантиков'
+        weight: 0.1
+        rare: true
+        commands: ['cmi money give %player% 1000']

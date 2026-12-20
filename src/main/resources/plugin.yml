@@ -1,0 +1,16 @@
+name: SteetHolyCases
+version: 2.0.0
+main: ru.steetholy.cases.SteetHolyCasesPlugin
+api-version: '1.21'
+author: Community rewrite based on SteetHolyCases project
+description: Three configurable pastel cases with four luck levels
+commands:
+  steetholycases:
+    description: Управление кейсами SteetHolyCases
+    aliases: [sc]
+    usage: /sc help
+permissions:
+  steetholycases.admin:
+    default: op
+  steetholycases.open:
+    default: true
